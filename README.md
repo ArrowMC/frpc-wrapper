@@ -36,11 +36,16 @@ gcc -std=c99 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -O2 -static -o frpc_wrapper
 x86_64-w64-mingw32-gcc -std=c99 -Wall -Wextra -O2 -o frpc_wrapper.exe frpc_wrapper.c
 ```
 
-**MSVC:**
+**MSVC (Visual Studio 开发者命令提示符):**
 
 ```bash
 cl /nologo /O2 /W4 /utf-8 /Fe:frpc_wrapper.exe frpc_wrapper.c
 ```
+
+> **注意**:
+> - `/utf-8` **必须**加上, 否则中文注释会触发 C4819 警告, 且运行时中文输出乱码
+> - MSVC 输出文件用 `/Fe:` 指定, **不是** GCC 的 `-o`。错误示例: `cl frpc_wrapper.c -o xxx.exe`
+> - 源文件带 UTF-8 BOM, 即使忘记 `/utf-8` 也能正确识别编码
 
 ## 使用方式
 
